@@ -1,0 +1,15 @@
+{
+  "name": "3dtag",
+  "version": "1.0.0",
+  "description": "3D Online Tag Game",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "rafaelcastrocouto",
+  "license": "ISC",
+  "dependencies": {
+    "express": "latest",
+    "socket.io": "latest"
+  }
+}
