@@ -2,15 +2,26 @@
 <html>
   <head>
     <title>Multiplayer Game Example</title>
-    <link href="/client/index.css"  rel="stylesheet" type="text/css">
+    <link href="./index.css" rel="stylesheet" type="text/css">
   </head>
   <body>
     <canvas id="canvas"></canvas>
-    <p><a href="https://3d-online-tag-game.rafaelcastrocouto.repl.co/" target="_blank">Open in a new tab</a> | <span class="controls">Controls<span class="tooltip">Move: Arrows or WASD<br>Camera: Click and Drag</span</span><p>
+    <p><a href="./index.html" target="_blank" rel="noopener">Open in a new tab</a> | <span class="controls">Controls<span class="tooltip">Move: Arrows or WASD<br>Camera: Click and Drag</span</span><p>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.4/socket.io.js"></script>
-    <script type="text/javascript" src="/client/utils.js"></script>
-    <script type="text/javascript" src="/client/camera.js"></script>
-    <script type="text/javascript" src="/client/keyboard.js"></script><script type="text/javascript" src="/client/mouse.js"></script>
-    <script type="text/javascript" src="/client/client.js"></script>
+    <script type="text/javascript" src="../server/map.js"></script>
+    <script type="text/javascript" src="../server/player.js"></script>
+    <script type="text/javascript" src="../server/events.js"></script>
+    <script type="text/javascript" src="../server/ai.js"></script>
+    <script type="text/javascript" src="./browser-server.js"></script>
+    <script type="text/javascript" src="./peer-network.js"></script>
+    <script type="text/javascript" src="./utils.js"></script>
+    <script type="text/javascript" src="./camera.js"></script>
+    <script type="text/javascript" src="./keyboard.js"></script>
+    <script type="text/javascript" src="./mouse.js"></script>
+    <script type="text/javascript" src="./client.js"></script>
+    <script type="module">
+      import 'https://raw.githubusercontent.com/rafaelcastrocouto/P2P-Web-Game-Tutorial/refs/heads/gh-pages/lib/4web.js';
+      window.dispatchEvent(new Event('net4web-ready'));
+    </script>
   </body>
 </html>

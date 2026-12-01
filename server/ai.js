@@ -1,4 +1,4 @@
-module.exports = {
+var GameAI = {
   randomMove: function(player) {
     // random ai movement
     if (player.randomTime <= 0) {
@@ -38,3 +38,9 @@ module.exports = {
     player.randomTime -= 1;
   }
 };
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = GameAI;
+} else {
+  window.GameAI = GameAI;
+}

@@ -16,6 +16,7 @@ app.get('/',function(req, res) {
 });
 //When the page is requested it sends the index.html file
 app.use('/client',express.static(__dirname + '/client'));
+app.use('/server',express.static(__dirname + '/server'));
 //^^Routing for files
 server.listen(process.env.PORT);
 

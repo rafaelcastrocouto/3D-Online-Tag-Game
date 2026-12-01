@@ -1,4 +1,4 @@
-module.exports = {
+var GameMap = {
   width: 1366,
   height: 768,
   size: 30,
@@ -9,3 +9,9 @@ module.exports = {
     return Math.floor(width/this.size)*this.size;
   }
 };
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = GameMap;
+} else {
+  window.GameMap = GameMap;
+}

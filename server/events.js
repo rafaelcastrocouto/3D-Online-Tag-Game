@@ -1,5 +1,5 @@
 
-module.exports = {
+var GameEvents = {
   keyPress: function(data){
 		if(data.inputId === 'left')
 			this.pressingLeft = data.state;
@@ -19,3 +19,9 @@ module.exports = {
     }
   }
 };
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = GameEvents;
+} else {
+  window.GameEvents = GameEvents;
+}

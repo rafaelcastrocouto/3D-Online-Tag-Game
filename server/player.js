@@ -1,6 +1,8 @@
-var Map = require('./map.js');
+var Map = typeof module !== 'undefined' && module.exports
+  ? require('./map.js')
+  : window.GameMap;
 
-module.exports = {
+var GamePlayer = {
   list: {},
   create: function(id){
     var self = {
@@ -27,6 +29,7 @@ module.exports = {
       canMove:true,
       delay: 100
     };
+
     self.updatePosition = function(PLAYER_LIST){
       if (self.canMove) {
         var sin = Math.sin(-self.rotation.z)*self.speed,
@@ -97,6 +100,7 @@ module.exports = {
         }
       }
     };
+
     self.setCan = (time)=>{
       setTimeout(()=>{
         self.canBeIt = true;
@@ -110,3 +114,9 @@ module.exports = {
     return self;
   }
 };
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = GamePlayer;
+} else {
+  window.GamePlayer = GamePlayer;
+}

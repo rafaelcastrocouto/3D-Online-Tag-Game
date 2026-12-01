@@ -76,6 +76,21 @@ PORT=3000 node index.js
 
 Then open `http://localhost:3000` in your browser.
 
+### Run as a static P2P game
+
+The browser can host the game simulation itself and connect players through the
+4web PeerJS/Revolt signaling library. Publish the repository as a static site
+and open `client/index.html`. Connected peers elect one browser to host the
+simulation; that browser tab must remain open while others play. If the elected
+host changes, the simulation starts again. Players need the same 4web bot token
+and channel ID. The page asks for them once per browser session, or they can be
+supplied by the hosting page as `window.NET4WEB_CONFIG = { token, channelId }`.
+
+These credentials are used by browser code and are visible to players. Do not
+use a bot token with permissions or access to anything sensitive. If using the
+Socket.IO server on a non-local host instead, append `?transport=socketio` to the
+page URL. Localhost uses Socket.IO by default.
+
 ## Project Structure
 
 ```text
