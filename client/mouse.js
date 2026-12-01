@@ -23,7 +23,7 @@ document.addEventListener('mousemove', function(event) {
     x: mouse.lastpoint.x-mouse.point.x,
     y: mouse.lastpoint.y-mouse.point.y
   }
-  if (mouse.state) {
+  if (mouse.state && camera.rotation) {
     camera.rotation.x -= camera.angle*(data.y);
     camera.rotation.x = Math.max(-1.8, Math.min(camera.rotation.x, -0.8));
   }
