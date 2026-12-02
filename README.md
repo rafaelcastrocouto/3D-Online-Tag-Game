@@ -9,7 +9,7 @@
 
 **A fast-paced multiplayer tag game in a 3D-styled browser world.**
 
-[Play Live](https://3d-online-tag-game.rafaelcastrocouto.repl.co/) · [Report a Bug](https://github.com/rafaelcastrocouto/3D-Online-Tag-Game/issues)
+[Play Live](https://rafaelcastrocouto.github.io/3D-Online-Tag-Game/) · [Report a Bug](https://github.com/rafaelcastrocouto/3D-Online-Tag-Game/issues)
 
 </div>
 
