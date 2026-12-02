@@ -3,6 +3,7 @@
 //
 // Commands must be standalone JSON with this shape:
 // {"id":"devtools_ai_command","code":"runBridgeProbe"}
+// {"id":"devtools_ai_command","code":"runCameraYawTest"}
 //
 // Set window.__GAME_TEST_URL__ to open the game directly. Otherwise a new
 // about:blank window is opened. Changing this value navigates the existing
@@ -17,8 +18,10 @@
   if (window.__devtoolsAiObserver) window.__devtoolsAiObserver.disconnect();
 
   const handled = new WeakSet();
+  const defaultGameUrl = 'https://rafaelcastrocouto.github.io/3D-Online-Tag-Game/client/index.html';
   let runnerWindow;
   let runnerUrl;
+  let gameTestTimeout;
 
   function runBridgeProbe(targetWindow) {
     const report = {
@@ -44,8 +47,48 @@
     }
   }
 
+  function runCameraYawTest(targetWindow) {
+    targetWindow.focus();
+    console.log('Waiting for P2P startup and the horizontal camera test; enter credentials in the game window if prompted.');
+    clearTimeout(gameTestTimeout);
+    gameTestTimeout = setTimeout(() => {
+      console.warn('DEVTOOLS_AI_RESULT ' + JSON.stringify({
+        test: 'camera-yaw',
+        stage: 'timeout',
+        message: 'No final camera test result arrived within 45 seconds.'
+      }));
+    }, 45000);
+  }
+
+  function gameTestUrl() {
+    const url = new URL(window.__GAME_TEST_URL__ || defaultGameUrl);
+    url.searchParams.set('transport', 'p2p');
+    url.searchParams.set('devtoolsTest', '1');
+    url.searchParams.set('devtoolsTestOrigin', window.location.origin);
+    return url.href;
+  }
+
+  function onGameTestMessage(event) {
+    if (
+      !runnerWindow ||
+      event.source !== runnerWindow ||
+      !runnerUrl ||
+      event.origin !== new URL(runnerUrl).origin ||
+      !event.data ||
+      event.data.id !== 'devtools_ai_game_result' ||
+      event.data.test !== 'camera-yaw'
+    ) return;
+
+    console.log('DEVTOOLS_AI_RESULT ' + JSON.stringify(event.data));
+    if (event.data.stage === 'horizontal-drag' || event.data.stage === 'runtime-error' ||
+        event.data.stage === 'unhandled-rejection') {
+      clearTimeout(gameTestTimeout);
+    }
+  }
+
   const commands = Object.freeze({
-    runBridgeProbe: runBridgeProbe
+    runBridgeProbe: runBridgeProbe,
+    runCameraYawTest: runCameraYawTest
   });
 
   function runPackage(text, element) {
@@ -67,7 +110,9 @@
 
     handled.add(element);
 
-    const url = window.__GAME_TEST_URL__ || 'about:blank';
+    const url = command.code === 'runCameraYawTest'
+      ? gameTestUrl()
+      : window.__GAME_TEST_URL__ || 'about:blank';
     if (!runnerWindow || runnerWindow.closed || runnerUrl !== url) {
       runnerWindow = window.open(
         url,
@@ -87,6 +132,12 @@
       console.error('Command failed:', error);
     }
   }
+
+  if (window.__devtoolsAiMessageHandler) {
+    window.removeEventListener('message', window.__devtoolsAiMessageHandler);
+  }
+  window.__devtoolsAiMessageHandler = onGameTestMessage;
+  window.addEventListener('message', onGameTestMessage);
 
   const observer = new MutationObserver(records => {
     for (const record of records) {

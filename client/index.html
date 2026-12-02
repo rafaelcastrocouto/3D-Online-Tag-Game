@@ -21,6 +21,11 @@
     <script type="text/javascript" src="./client.js"></script>
     <script type="module">
       import './4web.js';
+      if (window.__GAME_DEVTOOLS_REPORT__) {
+        window.__GAME_DEVTOOLS_REPORT__('modules-loaded', {
+          net4webAvailable: typeof window.net4web === 'function'
+        });
+      }
       window.dispatchEvent(new Event('net4web-ready'));
     </script>
   </body>

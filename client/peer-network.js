@@ -176,6 +176,9 @@
     });
 
     network.on('ready', function () {
+      if (typeof global.__GAME_DEVTOOLS_REPORT__ === 'function') {
+        global.__GAME_DEVTOOLS_REPORT__('network-ready', {});
+      }
       scheduleElection();
     });
   }
