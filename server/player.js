@@ -1,12 +1,7 @@
-var Map = typeof module !== 'undefined' && module.exports
-  ? require('./map.js')
-  : window.GameMap;
-
 var GamePlayer = {
   list: {},
   create: function(id){
     var self = {
-      //Map.randomGridPosition(Map.width),//Map.randomGridPosition(Map.height),
       position: {
         x: 2+Math.random()*6,
         y: 2+Math.random()*6,
