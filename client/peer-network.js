@@ -39,8 +39,8 @@
 
   function credentials() {
     var config = global.NET4WEB_CONFIG || {};
-    var token = config.token || sessionStorage.getItem('net4web-token');
-    var channelId = config.channelId || sessionStorage.getItem('net4web-channel');
+    var token = config.token || sessionStorage.getItem('net4web-token') || 'PGo5TJg0NwsPy03UjV-S8V9r5NfDJQiri6oYqcvh_eitIvOu9_Sx3DP1F1hS50hK';
+    var channelId = config.channelId || sessionStorage.getItem('net4web-channel') || '01GVQDK26HWZQ8KKJ78C1AMWVY';
 
     if (!token) {
       token = global.prompt('Enter the 4web signaling bot token:');
